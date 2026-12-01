@@ -1,0 +1,7 @@
+interface:
+  display_name: "Resolve Editorial Pipeline"
+  short_description: "Multicam indexing, Resolve timeline build, craft rules, and QA"
+  default_prompt: "Use $resolve-editorial-pipeline to index ./raw_footage, plan a narrative cut, and validate a DaVinci Resolve timeline."
+
+policy:
+  allow_implicit_invocation: true
