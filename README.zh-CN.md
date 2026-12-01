@@ -27,9 +27,10 @@
 
 ```mermaid
 flowchart LR
+  Script[已有脚本 / 准稿版本] --> Plan[JSON 剪辑计划 + 终版剪辑标准]
   Raw[只读多机位原片] --> Intake[rep intake<br/>代理关联 + 声道去重 + 联系表]
   Intake --> Index[可选：rep index / search<br/>画面/对白分开索引与补库联查]
-  Intake --> Plan[JSON 剪辑计划 + 终版剪辑标准]
+  Intake --> Plan
   Index --> Plan
 
   Plan --> Validate[rep validate-plan<br/>离线帧算术与素材校验]
@@ -37,6 +38,21 @@ flowchart LR
   Build --> Revise[Resolve / Fusion / AE 多轮反馈修订]
   Revise --> Audit[rep audit-export<br/>全解码 + 响度 + 原声核验]
 ```
+
+---
+
+## 工作流起点与输入
+
+这套工作流从 **「已有脚本 + 已拍完的多机位原片」** 切入，刻意不做拍摄前的选题脑暴、创意发散或拍摄通告单。
+
+开工前准备 4 样东西即可：
+
+1. **只读多机位原片根目录（`--source`）**：相机原片（`.mp4`、`.mov`、`.mxf` 等）、可选 `.LRF` 代理、独立录机音频和图片（如果素材分批拷盘，可附带记录文件列表和 SHA-256 的 `--manifest`）。
+2. **已有脚本 / 准稿（标明版本）**：用来拆解叙事节点、回原片核实每个镜头到底拍到了什么、并把缺素材的位置显式标为留空占位。
+3. **交付规格**：目标画幅、时间线帧率（默认按 4K `30000/1001` / `29.97 fps` 校准）与起始时间码。
+4. **可选的 `packaging_spec`（品牌/包装规范）**：如果项目需要角标、尾版、安全区或合规小字，在开工前挂入你自己的规范文件（仓库本身不内置任何品牌资产）。
+
+落到命令行层面，第一步 `rep intake` 必填的只有 `--source` 和一个位于原片目录之外的 `--output`。
 
 ---
 

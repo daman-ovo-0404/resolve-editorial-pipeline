@@ -27,9 +27,10 @@ Generic Resolve MCP wrappers expose raw API calls, which is fine for moving a pl
 
 ```mermaid
 flowchart LR
+  Script[Existing Script / Revision] --> Plan[JSON Cut Plan + Craft Standards]
   Raw[Read-only Multicam Footage] --> Intake[rep intake<br/>proxy + PCM dedup + contact sheets]
   Intake --> Index[Optional: rep index / search<br/>separate image & speech collections]
-  Intake --> Plan[JSON Cut Plan + Craft Standards]
+  Intake --> Plan
   Index --> Plan
 
   Plan --> Validate[rep validate-plan<br/>offline math + media dry-run]
@@ -37,6 +38,21 @@ flowchart LR
   Build --> Revise[Feedback Rounds in Resolve/Fusion/AE]
   Revise --> Audit[rep audit-export<br/>decode + loudness + audio check]
 ```
+
+---
+
+## Starting Point & Expected Inputs
+
+This pipeline starts **post-shoot**—once you already have a **narrative script** and a **read-only folder of raw multi-camera footage**. It intentionally does not cover pre-production ideation, topic brainstorming, or shoot planning.
+
+Before starting a cut, bring:
+
+1. **Read-only raw footage root (`--source`)** — camera originals (`.mp4`, `.mov`, `.mxf`, etc.), optional `.LRF` proxies, standalone recorder audio, and images (plus an optional `--manifest` with file list / SHA-256 hashes if transfers are staged).
+2. **An existing script (with revision)** — used to break down story beats, verify what each shot literally depicts, and flag unfilmed gaps explicitly.
+3. **Target delivery spec** — resolution, timeline frame rate (calibrated out of the box for 4K `30000/1001` / `29.97 fps`), and start timecode.
+4. **Optional project `packaging_spec`** — your own brand corner bugs, end cards, safe zones, or compliance disclaimers if the video requires them (none are bundled in this repo).
+
+At the CLI level, step one (`rep intake`) only requires `--source` and an `--output` directory outside `--source`.
 
 ---
 
