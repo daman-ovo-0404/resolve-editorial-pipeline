@@ -1,6 +1,6 @@
 # resolve-editorial-pipeline
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 Turn multi-camera real-world footage and a narrative script into a **native, editable DaVinci Resolve timeline**—with traceable intake, battle-tested editorial craft rules, non-destructive feedback rounds, and layered export QA.
 
@@ -215,4 +215,4 @@ The test suite synthesizes real multi-camera FFmpeg clips (59.94/29.97, `.LRF` p
 
 ## License
 
-[MIT](LICENSE)
+This version uses [MITNC-1.0](LICENSE). Previously released MIT versions remain under their original license. Third-party materials retain their own licenses.

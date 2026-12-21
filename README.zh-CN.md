@@ -1,6 +1,6 @@
 # resolve-editorial-pipeline
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 把多机位实拍素材和叙事脚本，做成**达芬奇（DaVinci Resolve）原生可编辑时间线**——把多机位只读索引、声明式建线、多轮反馈沉淀出的剪辑与包装标准、以及分层导出质检串成一套本地工作流。
 
@@ -162,4 +162,4 @@ python -m pytest -q
 
 ## 许可证
 
-[MIT](LICENSE)
+本版本采用 [MITNC-1.0](LICENSE)。此前按 MIT 发布的版本仍按原许可证使用；第三方材料沿用各自的许可。

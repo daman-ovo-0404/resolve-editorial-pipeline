@@ -7,7 +7,7 @@ name = "resolve-editorial-pipeline"
 version = "0.1.0"
 description = "Multicam field-footage indexing, declarative DaVinci Resolve timeline building, and layered export QA for AI-assisted narrative video editing"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]
 authors = [{name = "Resolve Editorial Pipeline contributors"}]
 requires-python = ">=3.10"
